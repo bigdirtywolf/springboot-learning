@@ -4,3 +4,11 @@ spring:
     username: root
     password: zh12345678
     driver-class-name: com.mysql.cj.jdbc.Driver
+
+  minio:
+    endpoint: localhost
+    port: 9000
+    access-key: 6K1PSKZ8S8KA20JBV2NP
+    secret-key: JZ8BXpYSiMI7XZzo3FhPukaNKcWi3cjQf+3worbY
+    bucket: mroshop
+    use-ssl: false
