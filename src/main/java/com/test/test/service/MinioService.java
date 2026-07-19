@@ -24,14 +24,10 @@ public class MinioService {
     @Value("${spring.minio.bucket}")
     private String bucketName;
 
-    /**
-     * 上传文件
-     */
     public String uploadFile(MultipartFile file, String objectName) throws Exception {
         try {
             String fileName = objectName != null ? objectName : file.getOriginalFilename();
 
-            // 上传文件
             minioClient.putObject(
                     PutObjectArgs.builder()
                             .bucket(bucketName)
@@ -47,17 +43,11 @@ public class MinioService {
         }
     }
 
-    /**
-     * 上传文件（使用自定义路径）
-     */
     public String uploadFileWithPath(MultipartFile file, String path, String objectName) throws Exception {
         String fullPath = path + "/" + objectName;
         return uploadFile(file, fullPath);
     }
 
-    /**
-     * 获取文件访问URL
-     */
     public String getFileUrl(String objectName) {
         try {
             // 生成预签名URL（有效期7天）
@@ -74,9 +64,6 @@ public class MinioService {
         }
     }
 
-    /**
-     * 下载文件
-     */
     public InputStream downloadFile(String objectName) throws Exception {
         try {
             return minioClient.getObject(
@@ -90,9 +77,6 @@ public class MinioService {
         }
     }
 
-    /**
-     * 删除文件
-     */
     public void deleteFile(String objectName) throws Exception {
         try {
             minioClient.removeObject(
@@ -106,9 +90,6 @@ public class MinioService {
         }
     }
 
-    /**
-     * 列出所有文件
-     */
     public List<String> listFiles() {
         List<String> objects = new ArrayList<>();
         try {
